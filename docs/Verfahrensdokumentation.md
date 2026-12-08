@@ -174,7 +174,7 @@ ausfällt (GeBüV Art. 6). Dafür ist Folgendes hinterlegt:
 | Komponente | Beschreibung |
 |---|---|
 | PC | Windows 11, [Gerät/Modell], Benutzerkonto [Name] mit Passwort; Archivordner auf der internen SSD |
-| Programm Belegarchiv | Eigenentwicklung (Python, als Windows-Programm verpackt), installiert unter `%LOCALAPPDATA%\Programs\Belegarchiv` (ohne Administratorrechte). `Belegarchiv.exe` (Oberfläche) und `belegarchiv-cli.exe` (Kommandozeile). Quellcode: [Ablageort des Quellcodes, z.B. C:\_Daten\Programmierprojekte\Belegarchiv und dessen Sicherung] |
+| Programm Belegarchiv | Eigenentwicklung (Python, als Windows-Programm verpackt), installiert unter `%LOCALAPPDATA%\Programs\Belegarchiv` (ohne Administratorrechte). `Belegarchiv.exe` (Oberfläche) und `belegarchiv-cli.exe` (Kommandozeile). Quellcode: [Ablageort des Quellcodes und dessen Sicherung] |
 | Archivordner | [Pfad, z.B. `C:\Daten\Buchhaltung\Belegarchiv`], beim ersten Start gewählt und angelegt (Vorschlag des Programms: `%USERPROFILE%\Documents\Belegarchiv`); die Wahl ist in `%APPDATA%\Belegarchiv\settings.json` gespeichert. Aufbau: Anhang C |
 | Backup | Infomaniak kDrive (Rechenzentren in der Schweiz), Bereich «Privat», Zielordner [Pfad, z.B. Firma/Belegarchiv-Backup], beim Einrichten des Backups festgelegt; kDrive-ID [Nummer] |
 | Buchhaltungssoftware | [Name, Version] – führt die Buchungen; enthält bei jeder Buchung die Belegnummer (4.5) |

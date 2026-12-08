@@ -136,10 +136,13 @@ Dokumentation:
 ## Schnellstart (Programm mit Oberfläche)
 
 ```powershell
-# 1. Programmpaket bauen (Ausgabe in Belegarchiv-dev\dist\Belegarchiv)
-powershell -ExecutionPolicy Bypass -File C:\_Daten\Programmierprojekte\Belegarchiv\packaging\build.ps1
+# Im Quellcode-Ordner ausführen. Die Ausgabe landet standardmässig im Ordner
+# «Belegarchiv-dev» neben dem Quellcode-Ordner (Parameter -DevDir), damit der
+# Quellcode-Ordner sauber bleibt.
+# 1. Programmpaket bauen
+powershell -ExecutionPolicy Bypass -File .\packaging\build.ps1
 # 2. Für den aktuellen Benutzer installieren (Programm, Desktop-Verknüpfung, «Senden an»)
-powershell -ExecutionPolicy Bypass -File C:\_Daten\Programmierprojekte\Belegarchiv-dev\dist\Belegarchiv\install.ps1
+powershell -ExecutionPolicy Bypass -File ..\Belegarchiv-dev\dist\Belegarchiv\install.ps1
 ```
 
 Danach «Belegarchiv» auf dem Desktop starten; beim ersten Start wird das
@@ -164,7 +167,7 @@ werden Belege trotzdem archiviert und der Text später nachgeholt.
 
 ```powershell
 uv venv C:\Pfad\zu\venv
-uv pip install --python C:\Pfad\zu\venv\Scripts\python.exe C:\_Daten\Programmierprojekte\Belegarchiv
+uv pip install --python C:\Pfad\zu\venv\Scripts\python.exe C:\Pfad\zu\Belegarchiv
 ```
 
 ## Verwendung (Kommandozeile)

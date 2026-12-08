@@ -25,7 +25,7 @@
     Do not run the self-test after building.
 
 .EXAMPLE
-    powershell -ExecutionPolicy Bypass -File C:\_Daten\Programmierprojekte\Belegarchiv\packaging\build.ps1
+    powershell -ExecutionPolicy Bypass -File .\packaging\build.ps1   (im Quellcode-Ordner)
 #>
 [CmdletBinding()]
 param(
