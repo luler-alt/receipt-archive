@@ -1,0 +1,57 @@
+# Package definition of Belegarchiv (build backend, runtime dependencies, entry points).
+# The version is taken from src/belegarchiv/__init__.py (__version__); dev tools
+# (pytest, pytest-qt, PyInstaller, ruff) are installed separately, see Belegarchiv-dev/README-dev.md.
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "belegarchiv"
+dynamic = ["version"]
+description = "GeBüV-konformes Belegarchiv für eine Einzelperson-Firma (Schweiz)"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    # Windows ships no IANA time zone database; zoneinfo needs it for Europe/Zurich.
+    "tzdata",
+    # Phase 2, RFC 3161 timestamps: signature and certificate checks.
+    "cryptography>=44",
+    # Phase 2, RFC 3161 timestamps: lenient BER/DER parsing of TSA responses
+    # (rfc3161-client rejects real DigiCert/Sectigo responses, see tsa.py).
+    "asn1crypto>=1.5",
+    # Phase 2, OpenTimestamps (Bitcoin-anchored proofs), used as a library.
+    "opentimestamps>=0.4.5",
+    # Phase 3, text recognition: image loading/preprocessing (HPND licence),
+    # HEIC/HEIF support for phone photos (BSD), PDF text layer and page
+    # rendering (pypdfium2: Apache-2.0/BSD; PyMuPDF avoided because of AGPL).
+    "Pillow>=11",
+    "pillow-heif>=0.20",
+    "pypdfium2>=4.30",
+    # Phase 3, Windows' built-in OCR engine (Windows.Media.Ocr) via the
+    # pywinrt projections (MIT). Optional at runtime: without them the text
+    # recognition is reported as unavailable and Belege are still archived.
+    "winrt-runtime>=3.1; sys_platform == 'win32'",
+    "winrt-Windows.Foundation>=3.1; sys_platform == 'win32'",
+    "winrt-Windows.Foundation.Collections>=3.1; sys_platform == 'win32'",
+    "winrt-Windows.Globalization>=3.1; sys_platform == 'win32'",
+    "winrt-Windows.Graphics.Imaging>=3.1; sys_platform == 'win32'",
+    "winrt-Windows.Media.Ocr>=3.1; sys_platform == 'win32'",
+    "winrt-Windows.Storage.Streams>=3.1; sys_platform == 'win32'",
+    # Phase 4, desktop GUI (LGPLv3, used unmodified as a library). Only the
+    # "Essentials" wheel (QtCore/QtGui/QtWidgets/QtNetwork…): the Add-ons
+    # (WebEngine, 3D, Multimedia, Charts…) are not needed and would add ~250 MB.
+    "PySide6-Essentials>=6.8",
+]
+
+[project.scripts]
+belegarchiv = "belegarchiv.cli:main"
+
+[project.gui-scripts]
+belegarchiv-gui = "belegarchiv.gui.launcher:main_gui"
+
+[tool.hatch.version]
+path = "src/belegarchiv/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/belegarchiv"]

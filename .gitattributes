@@ -1,0 +1,29 @@
+# Line endings and binary files of the Belegarchiv repository.
+#
+# The repository stores all text files with LF line endings (as it always
+# has); the attributes below make this independent of each developer's
+# core.autocrlf setting and stop the LF/CRLF warnings and churn.
+# PowerShell scripts are checked out with CRLF (Windows PowerShell 5.1
+# convention); their UTF-8 BOM (needed by PowerShell 5.1 for umlauts, see
+# docs/Architektur.md §19.4) is content and is never touched by git.
+
+* text=auto
+
+*.py      text eol=lf
+*.md      text eol=lf
+*.toml    text eol=lf
+*.spec    text eol=lf
+*.json    text eol=lf
+*.txt     text eol=lf
+*.csv     text eol=lf
+.gitignore      text eol=lf
+.gitattributes  text eol=lf
+
+*.ps1     text eol=crlf
+
+*.png     binary
+*.ico     binary
+*.jpg     binary
+*.jpeg    binary
+*.pdf     binary
+*.zip     binary
